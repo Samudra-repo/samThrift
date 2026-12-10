@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>samThrift — Belanja</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- icon -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Mea+Culpa&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="bookman" href="bookmanjfpro-italic.ttf" />
+  </head>
+  <body>
+    <div class="judul" id="home">
+      <h1>sam<br />Thrift.</h1>
+      <p>@withsxmdra</p>
+    </div>
+    <br />
+    <!-- Header: navigasi halaman, pencarian, dan pintasan keranjang. -->
+    <header class="navbar">
+      <a class="navbar-brand" href="#home" aria-label="samThrift beranda">
+        <h1>sam<br />Thrift.</h1>
+      </a>
+      <nav class="nav" id="primary-nav" aria-label="Navigasi utama">
+        <a href="#aboutus">Tentang Kami</a>
+        <a href="#contact">Kontak</a>
+        <a href="#belanja">Belanja</a>
+      </nav>
+      <div class="nav-extra">
+        <button class="nav-icon" type="button" id="search-toggle" aria-label="Buka pencarian produk" aria-expanded="false" aria-controls="search-panel">
+          <i data-feather="search" aria-hidden="true"></i>
+        </button>
+        <button class="nav-icon cart-toggle" type="button" id="cart-toggle" aria-label="Keranjang, 0 item" aria-controls="cart-dialog">
+          <i data-feather="shopping-cart" aria-hidden="true"></i>
+          <span class="cart-badge" id="cart-count" aria-live="polite" hidden>0</span>
+        </button>
+        <button class="nav-icon menu-toggle" type="button" id="menu" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
+          <i data-feather="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="search-panel" id="search-panel" hidden>
+        <label for="product-search">Cari produk</label>
+        <div class="search-field">
+          <input id="product-search" type="search" placeholder="Nama, merek, ukuran..." autocomplete="off" />
+          <button type="button" id="clear-search" aria-label="Hapus pencarian"><i data-feather="x" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Katalog: data-product membuka detail; data-add-to-cart menambah barang. -->
+      <section class="Belanja" id="belanja" aria-labelledby="catalog-title">
+        <div class="catalog">
+          <div class="catalog-heading">
+            <h2 id="catalog-title">Pilihan saat ini</h2>
+            <p>Produk thrift pilihan samThrift</p>
+          </div>
+          <div class="row" id="buy">
+            <article class="product-card card-baju" data-product-card data-search="baju tempur uniqlo atasan kaos ukuran l tanpa noda">
+              <button class="product-details" type="button" data-product="baju" aria-haspopup="dialog" aria-label="Lihat detail Baju Tempur Uniqlo ukuran L, Rp 70.000">
+                <span class="product-image">
+                  <img src="img/baju.jpg" alt="Baju putih polos dari Uniqlo" loading="lazy" />
+                  <span class="image-index">Atasan</span>
+                </span>
+                <span class="product-info">
+                  <span class="product-line"><span class="product-name">Baju Tempur</span><span class="product-price">Rp 70.000</span></span>
+                  <span class="product-meta"><span>Uniqlo</span><span>Ukuran L</span><span class="condition">Tanpa noda</span></span>
+                  <span class="product-open"><span>Lihat detail produk</span><span>Detail →</span></span>
+                </span>
+              </button>
+              <button class="add-to-cart" type="button" data-add-to-cart="baju">Tambah ke keranjang</button>
+            </article>
+            <article class="product-card card-celana" data-product-card data-search="celana jeans levi's levis bawahan ukuran m tanpa noda">
+              <button class="product-details" type="button" data-product="jeans" aria-haspopup="dialog" aria-label="Lihat detail Celana Jeans Levi's ukuran M, Rp 90.000">
+                <span class="product-image">
+                  <img src="img/celana.jpg" alt="Celana jeans Levi's" loading="lazy" />
+                  <span class="image-index">Bawahan</span>
+                </span>
+                <span class="product-info">
+                  <span class="product-line"><span class="product-name">Celana Jeans</span><span class="product-price">Rp 90.000</span></span>
+                  <span class="product-meta"><span>Levi's</span><span>Ukuran M</span><span class="condition">Tanpa noda</span></span>
+                  <span class="product-open"><span>Lihat detail produk</span><span>Detail →</span></span>
+                </span>
+              </button>
+              <button class="add-to-cart" type="button" data-add-to-cart="jeans">Tambah ke keranjang</button>
+            </article>
+          </div>
+          <p class="search-empty" id="search-empty" hidden>Produk nggak ditemukan.</p>
+        </div>
+      </section>
+
+      <section class="hero" id="aboutus" aria-labelledby="about-title">
+        <div class="content">
+          <h1 id="about-title">Nyari baju thrift? samThrift aja</h1>
+          <p>samThrift merupakan toko thrift dengan kualitas yang masih layak untuk dipakai. Cocok untuk kalian yang ingin tampil casual, vintage, classy, dan streetwear. Barang sudah dalam keadaan bersih dan wangi, siap dipakai dengan pengiriman cepat.</p>
+        </div>
+      </section>
+
+      <!-- Informasi singkat toko dan tautan kontak langsung. -->
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">Kontak samThrift</h2>
+          <p>Tanya ketersediaan atau detail produk lewat WhatsApp.</p>
+        </div>
+        <a class="contact-button" href="https://wa.me/6289662920080" target="_blank" rel="noopener noreferrer">Chat via WhatsApp</a>
+      </section>
+    </main>
+
+    <footer class="tentangkami">
+      <p>&copy; 2026 samThrift. All rights reserved.</p>
+    </footer>
+
+    <!-- Dialog dipisah: satu untuk detail produk, satu untuk daftar checkout. -->
+    <dialog class="shop-dialog product-dialog" id="product-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-inner">
+        <div class="dialog-heading">
+        <h2 id="dialog-title">Produk</h2>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Tutup"><i data-feather="x" aria-hidden="true"></i></button>
+        </div>
+        <div class="dialog-product-body">
+          <img class="dialog-image" id="dialog-image" src="img/baju.jpg" alt="Baju Tempur" />
+          <div>
+            <p class="dialog-description" id="dialog-description"></p>
+            <dl class="details-list">
+              <div><dt>Merek</dt><dd id="dialog-brand"></dd></div>
+              <div><dt>Ukuran</dt><dd id="dialog-size"></dd></div>
+              <div><dt>Kondisi</dt><dd id="dialog-condition"></dd></div>
+              <div><dt>Harga</dt><dd id="dialog-price"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="dialog-feedback" id="product-feedback" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button class="add-to-cart" type="button" id="dialog-add-to-cart">Tambah ke keranjang</button>
+          <a class="buy-link" id="direct-buy-link" href="#" target="_blank" rel="noopener noreferrer">Beli via WhatsApp</a>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="shop-dialog cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="dialog-inner">
+        <div class="dialog-heading">
+        <h2 id="cart-title">Keranjang</h2>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Tutup"><i data-feather="x" aria-hidden="true"></i></button>
+        </div>
+        <p class="cart-empty" id="cart-empty">Keranjang masih kosong.</p>
+        <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
+        <div class="cart-summary"><span>Total</span><strong id="cart-total">Rp 0</strong></div>
+        <a class="buy-link checkout-link" id="checkout-link" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Checkout via WhatsApp</a>
+        <p class="whatsapp-note">WhatsApp terbuka dengan ringkasan pesanan siap dikirim; pesan tidak dikirim otomatis.</p>
+      </div>
+    </dialog>
+
+    <!-- Urutan penting: data → keranjang → detail produk → navigasi → pencarian. -->
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script src="product-details.js"></script>
+    <script src="navigation.js"></script>
+    <script src="search.js"></script>
+  </body>
+</html>
